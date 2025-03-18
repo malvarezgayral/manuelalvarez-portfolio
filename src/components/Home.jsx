@@ -10,7 +10,7 @@ const Home = () => {
   return (
     <div name="home" className="w-full h-screen bg-[#0a192f]">
       {/* Container */}
-      <div className="mx-auto px-8 flex flex-col justify-center h-full">
+      <div className="mx-auto px-32 w-full flex flex-col justify-center items-start h-full">
         <p className="text-pink-600 text-2xl">{t("hi2")}</p>
         <h1 className="text-4xl sm:text-7xl font-bold text-[#ccd6f6]">
           Álvarez Manuel

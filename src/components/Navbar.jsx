@@ -39,11 +39,11 @@ const Navbar = () => {
     return (
         <div className="fixed w-full h-[80px] flex justify-between items-center px-4 bg-[#0a192f] text-gray-300">
             <div>
-                <img src={Logo} alt="Logo" style={{ width: "60px" }} />
+                <img className="rounded-full" src={Logo} alt="Logo" style={{ width: "60px" }} />
             </div>
             {/* <ScreenSize /> */}
             {/* menu */}
-            <ul className="hidden md:flex">
+            <ul className="w-1/3 flex items-center justify-evenly">
                 <li>
                     <Link to="home" smooth={true} duration={500}>
                         {t("home")}
@@ -70,7 +70,7 @@ const Navbar = () => {
                     </Link>
                 </li>
                 <button
-                    className="navButton bg-white text-black font-semibold rounded-lg w-[45px]"
+                    className="navButton bg-green-600! font-semibold rounded-lg w-[45px] h-[40px] flex justify-center items-center"
                     onClick={() => traducir()}
                 >
                     &nbsp;{t("language")}&nbsp;
@@ -126,22 +126,22 @@ const Navbar = () => {
             </ul>
 
             {/* Social icons */}
-            <div className="hidden lg:flex fixed flex-col top-[35%] left-0">
+            <div className="hidden lg:flex fixed flex-col top-[35%] left-2">
                 <ul>
-                    <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-blue-600">
+                    <li className="w-[160px] h-[60px] flex justify-between items-center p-2 ml-[-100px] hover:ml-[2px] duration-1100 bg-white hover:opacity-65 rounded-br-2xl">
                         <a
-                            className="flex justify-between items-center w-full text-gray-300"
-                            href="https://www.linkedin.com/in/daniel-simonelli-522709109/"
+                            className="flex justify-between items-center w-full text-white"
+                            href="https://www.linkedin.com/in/manuelalvarezgayral/"
                             target="_blank"
                             rel="noreferrer"
                         >
                             LinkedIn <FaLinkedin size={30} />
                         </a>
                     </li>
-                    <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#333333]">
+                    <li className="w-[160px] h-[60px] flex justify-between items-center p-2 ml-[-100px] hover:ml-[2px] duration-1100 bg-[#333333] hover:opacity-65 rounded-br-2xl">
                         <a
-                            className="flex justify-between items-center w-full text-gray-300"
-                            href="https://github.com/dsimonel"
+                            className="flex justify-between items-center w-full text-white"
+                            href="https://github.com/malvarezgayral"
                             target="_blank"
                             rel="noreferrer"
                         >
