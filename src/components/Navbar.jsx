@@ -13,13 +13,20 @@ import {
     FaLinkedin,
 } from "react-icons/fa";
 // import { HiOutlineMail } from "react-icons/hi";
-/* import { BsFillPersonLinesFill } from "react-icons/bs";
-import { HiAcademicCap } from "react-icons/hi"; */
+import { BsFillPersonLinesFill } from "react-icons/bs";
+//import { HiAcademicCap } from "react-icons/hi";
 import Logo from "../assets/manuelprofile.png";
 import { Link } from "react-scroll";
+import { SocialIconListItem } from "./SociaIIconListItem";
+import { Nav } from "react-bootstrap";
+import { NavbarItemList } from "./screen/NavbarItemList";
+import { NavbarItemListMobile } from "./mobile/NavbarItemListMobile";
+import { MobileMenu } from "./mobile/MobileMenu";
+import { ScreenMenu } from "./screen/ScreenMenu";
 
 const Navbar = () => {
     const [nav, setNav] = useState(false);
+
     const handleClick = () => setNav(!nav);
 
     const { t } = useTranslation();
@@ -43,39 +50,7 @@ const Navbar = () => {
             </div>
             {/* <ScreenSize /> */}
             {/* menu */}
-            <ul className="w-1/3 flex items-center justify-evenly">
-                <li>
-                    <Link to="home" smooth={true} duration={500}>
-                        {t("home")}
-                    </Link>
-                </li>
-                <li>
-                    <Link to="about" smooth={true} duration={500}>
-                        {t("about")}
-                    </Link>
-                </li>
-                <li>
-                    <Link to="skills" smooth={true} duration={500}>
-                        {t("skills")}
-                    </Link>
-                </li>
-                <li>
-                    <Link to="work" smooth={true} duration={500}>
-                        {t("work")}
-                    </Link>
-                </li>
-                <li>
-                    <Link to="contact" smooth={true} duration={500}>
-                        {t("contact")}
-                    </Link>
-                </li>
-                <button
-                    className="navButton bg-green-600! font-semibold rounded-lg w-[45px] h-[40px] flex justify-center items-center"
-                    onClick={() => traducir()}
-                >
-                    &nbsp;{t("language")}&nbsp;
-                </button>
-            </ul>
+            <ScreenMenu traducir={traducir} t={t} />
 
             {/* Hamburger */}
             <div onClick={handleClick} className="md:hidden z-10">
@@ -83,111 +58,14 @@ const Navbar = () => {
             </div>
 
             {/* Mobile menu */}
-            <ul
-                className={
-                    !nav
-                        ? "hidden"
-                        : "absolute top-0 left-0 w-full h-screen bg-[#0a192f] flex flex-col justify-center items-center"
-                }
-            >
-                <li className="py-6 text-4xl">
-                    <Link onClick={handleClick} to="home" smooth={true} duration={500}>
-                        {t("home")}
-                    </Link>
-                </li>
-                <li className="py-6 text-4xl">
-                    {" "}
-                    <Link onClick={handleClick} to="about" smooth={true} duration={500}>
-                        {t("about")}
-                    </Link>
-                </li>
-                <li className="py-6 text-4xl">
-                    {" "}
-                    <Link onClick={handleClick} to="skills" smooth={true} duration={500}>
-                        {t("skills")}
-                    </Link>
-                </li>
-                <li className="py-6 text-4xl">
-                    {" "}
-                    <Link onClick={handleClick} to="work" smooth={true} duration={500}>
-                        {t("work")}
-                    </Link>
-                </li>
-                <li className="py-6 text-4xl">
-                    {" "}
-                    <Link onClick={handleClick} to="contact" smooth={true} duration={500}>
-                        {t("contact")}
-                    </Link>
-                </li>
-                <li className="py-6 text-4xl">
-                    {" "}
-                    <button onClick={() => traducir()}>{t("language")}</button>
-                </li>
-            </ul>
+            <MobileMenu nav={nav} handleClick={handleClick} traducir={traducir} t={t} />
 
             {/* Social icons */}
             <div className="hidden lg:flex fixed flex-col top-[35%] left-2">
                 <ul>
-                    <li className="w-[160px] h-[60px] flex justify-between items-center p-2 ml-[-100px] hover:ml-[2px] duration-1100 bg-white hover:opacity-65 rounded-br-2xl">
-                        <a
-                            className="flex justify-between items-center w-full text-white"
-                            href="https://www.linkedin.com/in/manuelalvarezgayral/"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            LinkedIn <FaLinkedin size={30} />
-                        </a>
-                    </li>
-                    <li className="w-[160px] h-[60px] flex justify-between items-center p-2 ml-[-100px] hover:ml-[2px] duration-1100 bg-[#333333] hover:opacity-65 rounded-br-2xl">
-                        <a
-                            className="flex justify-between items-center w-full text-white"
-                            href="https://github.com/malvarezgayral"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            Github <FaGithub size={30} />
-                        </a>
-                    </li>
-                    {/* <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#6fc2b0]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="https://www.youtube.com/channel/UCCdtrmcCm7pseWANlYtKP4Q"
-              rel="noreferrer"
-              target="_blank"
-            >
-              Youtube <FaYoutube size={30} />
-            </a>
-          </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#565f69]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="skype:live:dsimonel"
-              rel="noreferrer"
-              target="_blank"
-            >
-              Skype <FaSkype size={30} />
-            </a>
-          </li> */}
-                    {/* <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#38356e]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href={cv}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {"Curriculum"} <BsFillPersonLinesFill size={30} />
-            </a>
-          </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#cf7724]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href={academic}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {t("resume")} <HiAcademicCap size={30} />
-            </a>
-          </li> */}
+                    <SocialIconListItem href="https://www.linkedin.com/in/manuelalvarezgayral/" text="LinkedIn" icon={<FaLinkedin size={30} />} bgColour="bg-white" />
+                    <SocialIconListItem href="https://github.com/malvarezgayral" text="Github" icon={<FaGithub size={30} />} bgColour="bg-[#333333]" />
+                    <SocialIconListItem href="https://drive.google.com/file/d/1AUr5-s-e_8CjoAo5MvDWmIAKhzr8phGm/view?usp=sharing" text="Curriculum" icon={<BsFillPersonLinesFill size={30} />} bgColour="bg-white" />
                 </ul>
             </div>
         </div>

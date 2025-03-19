@@ -46,10 +46,14 @@ button {
   font-family: inherit;
   background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: color 1.5s ease-out;
+  transition: border-color oklch(0.592 0.249 0.584) 1.5s ease-out;
 }
 button:hover {
-  border-color: #646cff;
+  color:#646cff;
+  border-color: oklch(0.592 0.249 0.584);
+  transition: color 1.5s ease-in; 
+  transition: border-color 1.5s ease-in;
 }
 button:focus,
 button:focus-visible {
