@@ -8,9 +8,9 @@ const Home = () => {
   const { t } = useTranslation();
 
   return (
-    <div name="home" className="w-full h-screen bg-[#0a192f]">
+    <div name="home" className="w-full pt-28 pl-32 bg-[#0a192f]">
       {/* Container */}
-      <div className="mx-auto px-32 w-full flex flex-col justify-center items-start h-full">
+      <div className="w-full flex flex-col justify-center items-start">
         <p className="text-pink-600 text-2xl">{t("hi2")}</p>
         <h1 className="text-4xl sm:text-7xl font-bold text-[#ccd6f6]">
           Álvarez Manuel
