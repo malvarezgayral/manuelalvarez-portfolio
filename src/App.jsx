@@ -8,6 +8,7 @@ import Work from "./components/Work";
 import i18n from "./i18n";
 import LocaleContext from "./LocaleContext";
 import About from "./components/About";
+import Contact from "./components/Contact";
 
 function App() {
   const [locale, setLocale] = useState(i18n.language);
@@ -21,8 +22,8 @@ function App() {
           <Home />
           <About />
           <Work />
-          {/*<Skills />
-          <Contact /> */}
+          <Contact /> 
+          {/* <Skills /> */}
         </div>
       </Suspense>
     </LocaleContext.Provider>
